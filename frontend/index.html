@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPIO Raspberry</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>GPIO Raspberry Pi</h1>
+
+  <button onclick="ledOn()">Allumer LED</button>
+  <button onclick="ledOff()">Éteindre LED</button>
+
+  <p>État du bouton : <span id="btn">?</span></p>
+
+  <script>
+    function ledOn() {
+      fetch("http://192.168.1.101:3000/led", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state: 1 })
+      });
+    }
+
+    function ledOff() {
+      fetch("http://192.168.1.101:3000/led", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state: 0 })
+      });
+    }
+
+    function readButton() {
+      fetch("http://192.168.1.101:3000/button")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("btn").innerText =
+            data.button ? "RELÂCHÉ" : "APPUIYÉ";
+        });
+    }
+
+    setInterval(readButton, 1000);
+  </script>
+</body>
+</html>
